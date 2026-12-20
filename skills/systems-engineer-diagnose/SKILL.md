@@ -37,20 +37,29 @@ Source foundations are in the
    Classify the current signal as `not-observed`, `observed-late`,
    `observed-failure`, or `proven-failure`.
 5. **Rank hypotheses.** For each viable explanation record predicted
-   observation, contrary evidence, discriminating probe, cost, mutation, and
-   retry count. Attempt to falsify the leading hypothesis before recommending a
-   consequential remedy.
-6. **Run one bounded experiment.** Change one meaningful variable unless a
+   observation, contrary evidence, discriminating probe, cost, mutation, retry
+   count, and the facts that would falsify it. The originating worker should
+   proactively search for those disconfirming facts before presenting a causal
+   diagnosis.
+6. **Validate adversarially.** Treat a low- or medium-tier diagnosis as a
+   hypothesis, not a conclusion. Assign a higher-reasoning validator to review
+   the raw evidence and interpretation. The validator may direct bounded
+   searches or probes to lower-tier workers for missing or contradictory facts,
+   but owns interpretation and the validation decision. Distinguish
+   `supported` from `validated`; do not authorize consequential remediation
+   while material contrary evidence or an unsearched falsification condition
+   remains.
+7. **Run one bounded experiment.** Change one meaningful variable unless a
    coupled interaction is the explicit hypothesis. Define the earliest proof
    point and stop when the run is no longer increasing information.
-7. **Compare and update.** Diff witness and failing paths across configuration,
+8. **Compare and update.** Diff witness and failing paths across configuration,
    environment, timing, defaults, producer/consumer contract, instrumentation,
    and dependencies. Allow multi-factor causes when evidence requires them.
-8. **Escalate intelligently.** When built-in controls or documented behavior
+9. **Escalate intelligently.** When built-in controls or documented behavior
    are unclear, research source, official documentation, help, and proven
    examples before adding probes. Prefer supported diagnostics over bespoke
    instrumentation.
-9. **Conclude or repeat.** Replicate a causal result under stable controls, or
+10. **Conclude or repeat.** Replicate a causal result under stable controls, or
    run the next cheapest discriminating experiment. Do not repeat an unchanged
    inconclusive probe after its budget is exhausted.
 
@@ -73,8 +82,11 @@ Source foundations are in the
 
 Return handoff contract version 2 with `gate_id: diagnosis`, applicability,
 scope, witness, artifacts actually examined, confirmed and rejected
-hypotheses, contrary evidence, experiments and results, residual uncertainty,
-budget state, recommended next action, and earliest rework stage. Use canonical
-recommendations only; a diagnosis normally reports `pass` when its stated
-diagnostic criterion is established, `fail` for a falsified candidate or unmet
-criterion, and `blocked` when no safe informative probe remains.
+hypotheses, supporting and contrary evidence, contradiction searches and
+results, experiments and results, originating and validator tiers, diagnosis
+status (`supported`, `validated`, `contradicted`, `underdetermined`, or
+`blocked`), residual uncertainty, budget state, recommended next action, and
+earliest rework stage. Use canonical recommendations only; a diagnosis
+normally reports `pass` when its stated diagnostic criterion is established,
+`fail` for a falsified candidate or unmet criterion, and `blocked` when no safe
+informative probe remains.
